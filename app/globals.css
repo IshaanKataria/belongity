@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* signature warm palette */
+  --color-cream: #fff6ee;
+  --color-cream-deep: #fbe7d8;
+  --color-coral: #ff6b5c;
+  --color-coral-deep: #ef523c;
+  --color-peach: #ffd6c6;
+  --color-peach-soft: #ffe8de;
+  --color-ink: #2c2336;
+  --color-ink-soft: #6c6379;
+  --color-honey: #ffc24b;
+  --color-mint: #54cfba;
+  --color-lilac: #b6a3e8;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  --shadow-card: 0 12px 30px -14px rgba(44, 35, 54, 0.22);
+  --shadow-soft: 0 8px 22px -10px rgba(239, 82, 60, 0.45);
+  --shadow-phone: 0 50px 90px -30px rgba(44, 35, 54, 0.5),
+    0 0 0 2px rgba(44, 35, 54, 0.06);
+
+  --animate-floaty: floaty 6s ease-in-out infinite;
+  --animate-floaty-slow: floaty-slow 9s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fredoka);
+  --font-sans: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes floaty-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(12px) rotate(8deg); }
+}
+
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream-deep);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-backdrop {
+  background:
+    radial-gradient(1100px 620px at 50% -12%, var(--color-peach-soft), transparent 60%),
+    radial-gradient(760px 520px at 108% 108%, #ffe6bf, transparent 55%),
+    radial-gradient(640px 480px at -8% 90%, #ffe1d6, transparent 55%),
+    var(--color-cream-deep);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* keep emoji crisp + consistent */
+.emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+
+/* desktop onboarding identity panel */
+.brand-panel {
+  background:
+    radial-gradient(620px 420px at 82% 8%, rgba(255, 255, 255, 0.28), transparent 60%),
+    radial-gradient(520px 420px at 0% 100%, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(150deg, var(--color-coral) 0%, #ff7a52 52%, var(--color-honey) 118%);
 }
