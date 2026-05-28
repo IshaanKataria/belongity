@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Belongity
 
-## Getting Started
+Belong before you land.
 
-First, run the development server:
+Belongity helps future international students find their people before they arrive, so they're not landing in a new country knowing no one. We built it in one day at Canva x ImpactHack (Monash, run by The Generator), and it won Best Pitch, one of three awards given out across around 150 students.
 
-```bash
+Live demo
+
+https://belongity.vercel.app
+
+Best viewed on your phone. The whole thing takes about a minute.
+
+The problem
+
+The months between accepting a uni offer and showing up on campus are some of the loneliest. International students spend that time scrolling TikTok and Facebook groups trying to figure out where people actually hang out and who their people will be, and the uni website can't really answer that. Belonging usually only starts after they arrive, and by then some already feel isolated.
+
+The idea
+
+Real connection doesn't grow inside a 3,000 person Facebook group. It takes root in something small enough to actually be seen in. So Belongity drops each student into a pod of six future classmates and gives them small, low pressure things to do together before day one.
+
+How it works
+
+- A 60 second quiz matches you into a pod of six students based on who you are and what you're into, not only your course.
+- Each week one small quest keeps the pod going, like saying hi, watching a current student's honest "day in my life", or asking the questions the website won't answer.
+- By the time you arrive, you already know your people.
+
+The screens, in order: Splash, Quiz, Matching, Pod reveal, Quest, Feed, Passport.
+
+Tech
+
+- Next.js with the App Router and TypeScript
+- Tailwind CSS for styling
+- Framer Motion for the animations
+- Front end only, all data is mocked in lib/data.ts, so there's no backend or database
+
+Run it locally
+
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000 in your browser. If 3000 is taken it will pick the next free port.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Good to know
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This is a hackathon prototype. It was built fast to get the idea across, so it runs on mock data and is designed mobile first. It's a real, clickable demo rather than a finished product.
 
-## Learn More
+Team
 
-To learn more about Next.js, take a look at the following resources:
+Built by Ishaan Kataria, Izabella Gersenyi, Jims Lou, Ly Tran and Shi Chen Lee.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Thanks to Monash Generator and the Canva team for running ImpactHack.
